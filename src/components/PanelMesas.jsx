@@ -49,12 +49,12 @@ function TarjetaMesa({ mesa, activa, onClick }) {
       whileTap={{ scale: 0.97 }}
       onClick={onClick}
       aria-pressed={activa}
-      className={`rounded-2xl p-4 text-left ring-1 transition focus-visible:ring-2 focus-visible:ring-terracota ${
-        activa ? 'bg-terracota text-crema ring-terracota' : ocupada ? 'bg-papel ring-carbon/10' : 'bg-white ring-carbon/10'
+      className={`rounded-2xl p-4 text-left ring-1 transition focus-visible:ring-2 focus-visible:ring-azul ${
+        activa ? 'bg-azul text-crema ring-azul' : ocupada ? 'bg-papel ring-carbon/10' : 'bg-white ring-carbon/10'
       }`}
     >
       <p className="font-display text-2xl font-semibold">{String(mesa.id).padStart(2, '0')}</p>
-      <p className={`mt-1 text-xs ${activa ? 'text-crema/80' : 'text-carbon/55'}`}>
+      <p className={`mt-1 text-xs ${activa ? 'text-crema/85' : ocupada ? 'font-medium text-carbon/75' : 'text-carbon/55'}`}>
         {ocupada ? `${fmt(totalMesa(mesa))}` : 'Libre'}
       </p>
     </motion.button>
@@ -67,11 +67,11 @@ function Comanda({ mesa, salon }) {
   if (mesa.estado === 'libre') {
     return (
       <div className="py-10 text-center">
-        <p className="font-display text-5xl font-light text-terracota">{String(mesa.id).padStart(2, '0')}</p>
+        <p className="font-display text-5xl font-light text-azul">{String(mesa.id).padStart(2, '0')}</p>
         <p className="mt-2 text-sm text-carbon/60">Mesa libre</p>
         <button
           onClick={() => salon.abrir(mesa.id)}
-          className="mt-6 rounded-full bg-terracota px-7 py-3 text-sm font-semibold text-crema transition hover:bg-terracota-oscuro focus-visible:ring-2 focus-visible:ring-carbon"
+          className="mt-6 rounded-full bg-azul px-7 py-3 text-sm font-semibold text-crema transition hover:bg-azul-oscuro focus-visible:ring-2 focus-visible:ring-carbon"
         >
           Abrir mesa
         </button>
@@ -129,7 +129,7 @@ function Comanda({ mesa, salon }) {
             <button
               key={p.nombre}
               onClick={() => salon.agregar(mesa.id, p)}
-              className="rounded-xl bg-papel px-3 py-2.5 text-left text-xs transition hover:bg-terracota/15 focus-visible:ring-2 focus-visible:ring-terracota"
+              className="rounded-xl bg-papel px-3 py-2.5 text-left text-xs transition hover:bg-azul/15 focus-visible:ring-2 focus-visible:ring-azul"
             >
               <span className="block font-medium">{p.nombre}</span>
               <span className="text-carbon/55">{fmt(p.precio)}</span>
@@ -146,7 +146,7 @@ function Comanda({ mesa, salon }) {
               <button
                 key={medio}
                 onClick={() => salon.cobrar(mesa.id, medio)}
-                className="rounded-full bg-carbon px-3 py-2.5 text-xs font-semibold text-crema transition hover:bg-carbon/85 focus-visible:ring-2 focus-visible:ring-terracota"
+                className="rounded-full bg-carbon px-3 py-2.5 text-xs font-semibold text-crema transition hover:bg-carbon/85 focus-visible:ring-2 focus-visible:ring-azul"
               >
                 {medio}
               </button>
@@ -157,7 +157,7 @@ function Comanda({ mesa, salon }) {
 
       <button
         onClick={() => salon.liberar(mesa.id)}
-        className="mt-5 w-full text-center text-xs text-carbon/50 underline underline-offset-4 transition hover:text-terracota"
+        className="mt-5 w-full text-center text-xs text-carbon/50 underline underline-offset-4 transition hover:text-azul"
       >
         Liberar mesa sin cobrar
       </button>
@@ -170,8 +170,8 @@ function BotonCantidad({ children, onClick, label, primario }) {
     <button
       onClick={onClick}
       aria-label={label}
-      className={`grid h-9 w-9 place-items-center rounded-full shadow-sm ring-1 transition focus-visible:ring-2 focus-visible:ring-terracota ${
-        primario ? 'bg-terracota text-crema ring-terracota hover:bg-terracota-oscuro' : 'bg-white text-carbon ring-carbon/15 hover:bg-papel'
+      className={`grid h-9 w-9 place-items-center rounded-full shadow-sm ring-1 transition focus-visible:ring-2 focus-visible:ring-azul ${
+        primario ? 'bg-azul text-crema ring-azul hover:bg-azul-oscuro' : 'bg-white text-carbon ring-carbon/15 hover:bg-papel'
       }`}
     >
       {children}

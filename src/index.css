@@ -1,16 +1,17 @@
 @import "tailwindcss";
 
-/* Paleta provisoria: marrón café + crema + terracota (nombre "Rocco" y su perro).
-   Se ajusta cuando veamos el logo y las fotos reales del local. */
+/* Identidad real de Rocco (sacada de las fotos del local y del cartel):
+   fachada azul cobalto, insignia crema arena y línea negra del perro. */
 @theme {
   --font-display: "Fraunces", ui-serif, Georgia, serif;
   --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
 
-  --color-crema: #f7f1e8;
-  --color-papel: #efe5d6;
-  --color-carbon: #2b1d16;
-  --color-terracota: #b5573a;
-  --color-terracota-oscuro: #954530;
+  --color-crema: #f4efdf;        /* fondo general, inspirado en la insignia */
+  --color-papel: #e7dfc8;        /* tarjetas secundarias */
+  --color-carbon: #221f1a;       /* negro cálido del trazo del logo */
+  --color-azul: #3d66c4;         /* azul cobalto de la fachada */
+  --color-azul-oscuro: #2c4f9e;  /* azul para hover y textos fuertes */
+  --color-arena: #d5cea4;        /* crema exacto del cartel, para acentos */
 }
 
 body {
