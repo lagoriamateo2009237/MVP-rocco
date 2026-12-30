@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+/* Paleta provisoria: marrón café + crema + terracota (nombre "Rocco" y su perro).
+   Se ajusta cuando veamos el logo y las fotos reales del local. */
+@theme {
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-crema: #f7f1e8;
+  --color-papel: #efe5d6;
+  --color-carbon: #2b1d16;
+  --color-terracota: #b5573a;
+  --color-terracota-oscuro: #954530;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-crema);
+  color: var(--color-carbon);
+}
