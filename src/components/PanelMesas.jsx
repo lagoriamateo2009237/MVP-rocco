@@ -20,7 +20,7 @@ export default function PanelMesas() {
             <p className="text-xs tracking-widest text-crema/60">VENTAS DE HOY</p>
             <p className="mt-1 font-display text-3xl font-semibold">{fmt(totalHoy)}</p>
           </div>
-          <p className="text-sm text-crema/70">{ventasHoy.length} cobros</p>
+          <p className="text-sm text-crema/70">{ventasHoy.length} {ventasHoy.length === 1 ? 'cobro' : 'cobros'}</p>
         </div>
 
         <h2 className="mt-8 font-display text-xl font-semibold">Mesas</h2>
