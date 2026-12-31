@@ -11,6 +11,7 @@
   --color-carbon: #221f1a;       /* negro cálido del trazo del logo */
   --color-azul: #3d66c4;         /* azul cobalto de la fachada */
   --color-azul-oscuro: #2c4f9e;  /* azul para hover y textos fuertes */
+  --color-azul-profundo: #19366f; /* fondo del resumen de ventas */
   --color-arena: #d5cea4;        /* crema exacto del cartel, para acentos */
 }
 
